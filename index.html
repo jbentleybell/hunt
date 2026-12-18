@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hunt: a stealth game of feudal Japan</title>
+<meta name="description" content="A lone samurai hunts a corrupt army from the bottom up: six captains, three generals, one Shogun. Early build for Mac.">
+<link rel="icon" href="img/icon.png">
+<style>
+/* The game's own look: washi paper, sumi ink, hanko red, Mincho type.
+   The page is laid out as a hanging scroll: a mounted picture, a vertical
+   title, and the Hunt Scroll itself as the centrepiece. */
+:root {
+	--washi: #ece5d3;
+	--washi-deep: #ded4bb;
+	--card: #f4eedf;
+	--ink: #16130f;
+	--ink-soft: #4a4338;
+	--hanko: #a8251c;
+	--indigo: #2f3e55;
+	--mincho: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif JP", Georgia, serif;
+	--measure: 34rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+	margin: 0;
+	background: var(--washi);
+	color: var(--ink);
+	font-family: var(--mincho);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+}
+/* Paper fibre over everything, very faint. */
+body::before {
+	content: "";
+	position: fixed; inset: 0;
+	pointer-events: none;
+	z-index: 5;
+	opacity: .5;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .3' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--indigo); text-underline-offset: .18em; }
+a:focus-visible, .seal-button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 4px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; margin: 0; }
+p { margin: 0 0 1em; max-width: var(--measure); }
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+/* ---------- The mounted picture and the vertical title ---------- */
+.scroll-head { padding: clamp(1.5rem, 4vw, 3.5rem) 0 0; }
+.mount {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: clamp(1rem, 3vw, 2.5rem);
+	align-items: stretch;
+}
+.picture {
+	margin: 0;
+	background: var(--ink);
+	padding: clamp(.4rem, 1vw, .7rem);
+	box-shadow: 0 1px 0 rgba(22,19,15,.5), 0 18px 40px -22px rgba(22,19,15,.7);
+}
+.picture img, .picture video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); }
+.picture figcaption { color: var(--washi); font-size: .85rem; padding: .45rem .3rem .1rem; opacity: .85; }
+.title-column {
+	display: flex;
+	flex-direction: row-reverse;
+	gap: .9rem;
+	align-items: flex-start;
+}
+.kanji-title {
+	writing-mode: vertical-rl;
+	font-size: clamp(3.4rem, 9vw, 7.2rem);
+	line-height: 1;
+	letter-spacing: .08em;
+	font-weight: 600;
+	margin: 0;
+}
+.kanji-title span { color: var(--hanko); }
+.kanji-reading {
+	writing-mode: vertical-rl;
+	font-size: .95rem;
+	letter-spacing: .3em;
+	color: var(--ink-soft);
+	padding-top: .4rem;
+}
+.opening { padding: clamp(1.8rem, 4vw, 3rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+.opening h1 {
+	font-size: clamp(2.3rem, 6vw, 4.4rem);
+	letter-spacing: -.01em;
+	max-width: 16ch;
+}
+/* One brush stroke, drawn once when the page opens. */
+.stroke {
+	display: block;
+	width: min(26rem, 80%);
+	height: 1.5rem;
+	margin: .9rem 0 1.4rem;
+	color: var(--ink);
+	clip-path: inset(0 100% 0 0);
+	animation: draw 1.1s cubic-bezier(.6,.05,.2,1) .25s forwards;
+}
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
+.opening .lede { font-size: 1.28rem; line-height: 1.55; max-width: 31rem; }
+
+/* The download button is the game's own notice banner: an ink stroke with a red seal. */
+.seal-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 1rem;
+	margin-top: .6rem;
+	padding: 1.05rem 2.4rem 1.05rem 1.5rem;
+	background: var(--ink);
+	color: var(--washi);
+	font: inherit;
+	font-size: 1.2rem;
+	letter-spacing: .06em;
+	text-decoration: none;
+	clip-path: polygon(1.2% 9%, 12% 2%, 31% 5%, 52% 0, 74% 4%, 97% 1%, 100% 38%, 98.5% 72%, 99.5% 96%, 78% 100%, 55% 96%, 33% 100%, 9% 97%, 0 78%, 1.5% 44%);
+	transition: transform .15s ease;
+}
+.seal-button::before {
+	content: "";
+	width: 1.05rem; height: 1.05rem;
+	background: var(--hanko);
+	transform: rotate(-6deg);
+	flex: none;
+}
+.seal-button:hover { transform: translateY(-2px); }
+.under-button { font-size: .95rem; color: var(--ink-soft); margin-top: .9rem; }
+
+/* ---------- Sections ---------- */
+section { padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+.banded { background: var(--washi-deep); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 1.1rem; }
+.with-kanji { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+.with-kanji .mark { color: var(--hanko); font-size: .62em; }
+
+/* ---------- The Hunt Scroll: the ladder of targets, as in the game ---------- */
+.ladder { margin-top: 2.2rem; }
+.rank-row { display: grid; gap: .9rem; }
+.rank-row + .rank-row { margin-top: 1.6rem; position: relative; }
+.rank-row + .rank-row::before {
+	content: "";
+	position: absolute; left: 50%; top: -1.6rem;
+	width: 1px; height: 1.6rem; background: var(--ink); opacity: .45;
+}
+.shogun { grid-template-columns: minmax(0, 24rem); justify-content: center; }
+.generals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.captains { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair { display: grid; gap: .6rem; align-content: start; }
+.target {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: .2rem .9rem;
+	background: var(--card);
+	border: 1px solid rgba(22,19,15,.55);
+	padding: .8rem 1rem .9rem .8rem;
+}
+.target .rank {
+	grid-row: 1 / span 3;
+	writing-mode: vertical-rl;
+	color: var(--hanko);
+	font-size: 1.05rem;
+	letter-spacing: .12em;
+	border-right: 1px solid rgba(22,19,15,.3);
+	padding-left: .7rem;
+}
+.target h3 { font-size: 1.22rem; }
+.target .known-as { font-size: .95rem; color: var(--ink-soft); }
+.target p { font-size: .95rem; line-height: 1.5; margin: .35rem 0 0; }
+.target.sealed { background: transparent; border-style: dashed; }
+.target.sealed h3 { color: var(--ink-soft); }
+.ladder-note { margin-top: 1.6rem; font-size: .98rem; color: var(--ink-soft); }
+
+/* ---------- Prints from the game ---------- */
+.prints { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1rem, 2.5vw, 2rem); margin-top: 2rem; }
+.print { margin: 0; }
+.print img { border: .35rem solid var(--ink); }
+.print figcaption { font-size: .95rem; color: var(--ink-soft); margin-top: .55rem; max-width: 30rem; }
+.print:nth-child(1) { grid-column: 1 / span 7; }
+.print:nth-child(2) { grid-column: 8 / span 5; align-self: end; }
+.print:nth-child(3) { grid-column: 1 / span 5; }
+.print:nth-child(4) { grid-column: 6 / span 7; }
+
+/* ---------- How you fight ---------- */
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 3rem; margin-top: 1.8rem; }
+.ways h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.ways p { margin: 0; }
+table { border-collapse: collapse; width: 100%; max-width: 44rem; margin-top: 1.5rem; font-size: 1rem; }
+th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid rgba(22,19,15,.25); vertical-align: top; }
+th { font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+caption { text-align: left; font-size: 1.3rem; font-weight: 600; padding-bottom: .4rem; }
+
+/* ---------- Download ---------- */
+.get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: start; }
+.get img.icon { width: 7rem; margin-bottom: 1rem; }
+.steps { padding-left: 1.2rem; margin: .6rem 0 0; max-width: var(--measure); }
+.steps li { margin-bottom: .55rem; }
+.plain-list { list-style: none; padding: 0; margin: .6rem 0 0; }
+.plain-list li { padding: .4rem 0; border-bottom: 1px solid rgba(22,19,15,.2); }
+.honest { border-left: .35rem solid var(--hanko); padding: .2rem 0 .2rem 1.1rem; margin-top: 1.6rem; }
+footer { padding: 2.5rem 0 4rem; font-size: .93rem; color: var(--ink-soft); }
+footer p { max-width: 46rem; }
+
+@media (max-width: 760px) {
+	.mount { grid-template-columns: 1fr; }
+	.title-column { flex-direction: row; align-items: baseline; }
+	.kanji-title, .kanji-reading { writing-mode: horizontal-tb; }
+	.kanji-title { font-size: 3.2rem; }
+	.generals, .captains, .ways, .get { grid-template-columns: 1fr; }
+	.rank-row + .rank-row::before { left: 1.5rem; }
+	.print:nth-child(n) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.stroke { animation: none; clip-path: none; }
+	.seal-button { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="scroll-head">
+	<div class="wrap mount">
+		<figure class="picture">
+			<video id="play" poster="img/meadow.jpg" width="1280" height="720" muted loop playsinline preload="metadata" controls
+				aria-label="Thirty-five seconds of play, recorded in the game: a run across a meadow, a silent kill from behind in the woods, a bow shot in slowed time, a slide between a captain's legs into a back stab, a sword fight, and the Hunt Scroll.">
+				<source src="img/gameplay.mp4" type="video/mp4">
+				<img src="img/meadow.jpg" width="1600" height="900" alt="The samurai stands in a summer meadow; a rock crag, pine woods and blue mountains lie ahead.">
+			</video>
+			<figcaption>Recorded in the game, playing by itself. No sound in the clip.</figcaption>
+		</figure>
+		<div class="title-column" aria-hidden="true">
+			<p class="kanji-title">狩<span>り</span></p>
+			<p class="kanji-reading">かり</p>
+		</div>
+	</div>
+</header>
+
+<main>
+	<div class="wrap opening">
+		<h1>The Hunt</h1>
+		<svg class="stroke" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true">
+			<path fill="currentColor" d="M2 13 C40 4 96 9 150 7 C214 4 280 10 338 8 C372 7 404 9 418 12 C402 17 366 15 330 17 C268 20 208 16 150 18 C96 20 44 21 6 18 C0 17 -1 14 2 13 Z"/>
+		</svg>
+		<p class="lede">They took your name and gave the province to a traitor. You are one disgraced samurai. His army has ten heads. Start at the bottom.</p>
+		<p>A third-person stealth game set in feudal Japan. Creep through grass, climb the walls of his forts, and remove his officers one at a time: six captains, three generals, then the Shogun himself.</p>
+		<a class="seal-button" href="https://github.com/jbentleybell/hunt/releases/latest/download/Samurai-Game-mac.zip">Download for Mac</a>
+		<p class="under-button">Free early build. Needs a Mac with an Apple chip. About 0.8 GB. <a href="#get">How to open it the first time</a></p>
+	</div>
+
+	<section class="banded" aria-labelledby="scroll-title">
+		<div class="wrap">
+			<h2 id="scroll-title" class="with-kanji">The Hunt Scroll <span class="mark" lang="ja">討つべき者</span></h2>
+			<p>Press M in the game and this unrolls: everyone who must fall. Mark one as your target and a red trail leads you to their gate. A general stays sealed until both captains who serve them are dead. The Shogun stays sealed until every general is.</p>
+
+			<div class="ladder">
+				<div class="rank-row shogun">
+					<article class="target sealed">
+						<span class="rank" lang="ja">将軍</span>
+						<h3>Tenzan Kagemori</h3>
+						<span class="known-as">The Shogun, at Castle Akegata</span>
+						<p>He took the province by treachery and your name with it. Everything below leads here.</p>
+					</article>
+				</div>
+				<div class="rank-row generals">
+					<article class="target sealed">
+						<span class="rank" lang="ja">大将</span>
+						<h3>Ishiguro Raizen</h3>
+						<span class="known-as">The Iron Banner, at Fort Ironwake</span>
+						<p>Commands the western levies. Has not lost a battle, because he only fights the weak.</p>
+					</article>
+					<article class="target sealed">
+						<span class="rank" lang="ja">大将</span>
+						<h3>Shirane Otoha</h3>
+						<span class="known-as">The Winter Crane, at Cranewatch Keep</span>
+						<p>Master of the eastern garrisons. Patient, exact, and without mercy.</p>
+					</article>
+					<article class="target sealed">
+						<span class="rank" lang="ja">大将</span>
+						<h3>Daigo Munetsugu</h3>
+						<span class="known-as">The Furnace, at the Foundry Fort</span>
+						<p>Forges the army's steel and feeds the fires with whoever displeases him.</p>
+					</article>
+				</div>
+				<div class="rank-row captains">
+					<div class="pair">
+						<article class="target">
+							<span class="rank" lang="ja">隊長</span>
+							<h3>Kuroba Jinpachi</h3>
+							<span class="known-as">The Toll-Taker</span>
+							<p>Bleeds every traveller on the south road and keeps half for himself.</p>
+						</article>
+						<article class="target">
+							<span class="rank" lang="ja">隊長</span>
+							<h3>Onizuka Den</h3>
+							<span class="known-as">The Ox</span>
+							<p>Works prisoners to death in the quarry and calls it justice.</p>
+						</article>
+					</div>
+					<div class="pair">
+						<article class="target">
+							<span class="rank" lang="ja">隊長</span>
+							<h3>Mizuki Tomoe</h3>
+							<span class="known-as">The Reed Knife</span>
+							<p>Runs the river landing and drowns those who cannot pay.</p>
+						</article>
+						<article class="target">
+							<span class="rank" lang="ja">隊長</span>
+							<h3>Hayase Gonroku</h3>
+							<span class="known-as">The Lamplighter</span>
+							<p>Burns the homes of anyone who hides a fugitive.</p>
+						</article>
+					</div>
+					<div class="pair">
+						<article class="target">
+							<span class="rank" lang="ja">隊長</span>
+							<h3>Saeki Rokuro</h3>
+							<span class="known-as">The Ledger</span>
+							<p>Counts the rice while the villages around him starve.</p>
+						</article>
+						<article class="target">
+							<span class="rank" lang="ja">隊長</span>
+							<h3>Toda Hanbei</h3>
+							<span class="known-as">The Hound</span>
+							<p>Hunts deserters for sport and has never lost a trail.</p>
+						</article>
+					</div>
+				</div>
+			</div>
+			<p class="ladder-note">Dashed cards are sealed when you begin. Each column of two captains serves the general above it.</p>
+		</div>
+	</section>
+
+	<section aria-labelledby="prints-title">
+		<div class="wrap">
+			<h2 id="prints-title" class="with-kanji">From the game <span class="mark" lang="ja">実機画面</span></h2>
+			<p>Every picture on this page was taken inside the game as it runs, with nothing added. The marker at the top is the tracker for your marked target; the card at the bottom left shows how hidden you are.</p>
+			<div class="prints">
+				<figure class="print">
+					<img src="img/inside_post.jpg" width="1600" height="900" loading="lazy" alt="Inside a captain's walled post: the captain stands on a platform in red armour, guards patrol the yard, and red markers on the ground show the way.">
+					<figcaption>Inside the Crow Gate Toll Post. The captain in red is on the platform to the left; two guards are walking the yard.</figcaption>
+				</figure>
+				<figure class="print">
+					<img src="img/west_view.jpg" width="1600" height="900" loading="lazy" alt="The samurai walks through woods of broadleaf, red maple and bamboo, with ferns and long grass underfoot.">
+					<figcaption>The woods west of the south road. Long grass and shade keep you unseen.</figcaption>
+				</figure>
+				<figure class="print">
+					<img src="img/hunt_scroll.jpg" width="1600" height="900" loading="lazy" alt="The Hunt Scroll screen in the game: ten target cards arranged by rank on cream paper, one marked as the target, with their strength and weakness written beside them.">
+					<figcaption>The Hunt Scroll in the game, with one captain marked. Each card tells you where they are, what makes them dangerous and where they are weak.</figcaption>
+				</figure>
+				<figure class="print">
+					<img src="img/captain_post.jpg" width="1600" height="900" loading="lazy" alt="A walled post seen from the grass outside: stone base, plaster walls with a tiled cap, a watchtower and a gatehouse, banners flying.">
+					<figcaption>A post from outside. Walls can be climbed; the watchtower sees further than the guards at the gate.</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="banded" aria-labelledby="ways-title">
+		<div class="wrap">
+			<h2 id="ways-title" class="with-kanji">Three blades, and patience <span class="mark" lang="ja">刀・弓・短刀</span></h2>
+			<p>You are fragile on purpose. Two guards at once is a hard fight, so most of the work is done before anyone knows you are there.</p>
+			<div class="ways">
+				<div>
+					<h3>Dagger</h3>
+					<p>Creep up crouched and an unaware guard dies without a sound. Or sprint straight at an enemy and press the dagger button: you slide between their legs and stab them in the back.</p>
+				</div>
+				<div>
+					<h3>Bow</h3>
+					<p>Hold aim and time slows for everything but you. An arrow kills a guard who has not seen you, from further than they can hear.</p>
+				</div>
+				<div>
+					<h3>Katana</h3>
+					<p>For when it goes wrong. Thrust, slash, a full spinning cut, a heavy blow, and a parry that leaves them open if you time it.</p>
+				</div>
+				<div>
+					<h3>Two samurai</h3>
+					<p>Play as either of two samurai and swap at any time. She moves like a gymnast, with cartwheels and a twisting flip.</p>
+				</div>
+			</div>
+
+			<div class="table-scroll">
+			<table>
+				<caption>Controls</caption>
+				<thead><tr><th scope="col">To do this</th><th scope="col">Keyboard and mouse</th><th scope="col">Controller</th></tr></thead>
+				<tbody>
+					<tr><td>Move, look</td><td>W A S D, mouse</td><td>Left stick, right stick</td></tr>
+					<tr><td>Run</td><td>Hold Shift</td><td>Hold RT</td></tr>
+					<tr><td>Jump, climb</td><td>Space</td><td>A</td></tr>
+					<tr><td>Crouch</td><td>C</td><td>B</td></tr>
+					<tr><td>Sword</td><td>Left click, F for a heavy cut</td><td>X, RB</td></tr>
+					<tr><td>Dagger, and assassinate</td><td>Q</td><td>LT</td></tr>
+					<tr><td>Guard and parry</td><td>Hold right click</td><td>LB</td></tr>
+					<tr><td>Bow</td><td>Hold R to aim, left click to loose</td><td>Hold right stick in, X</td></tr>
+					<tr><td>Hunt Scroll</td><td>M</td><td>Back</td></tr>
+					<tr><td>Swap samurai</td><td>Tab</td><td>D-pad down</td></tr>
+					<tr><td>Show all controls</td><td>H</td><td></td></tr>
+				</tbody>
+			</table>
+			</div>
+		</div>
+	</section>
+
+	<section id="get" aria-labelledby="get-title">
+		<div class="wrap get">
+			<div>
+				<img class="icon" src="img/icon.png" width="256" height="256" alt="The game's icon: a red sun on paper, cut by one brush stroke, with a red seal.">
+				<h2 id="get-title">Get the game</h2>
+				<a class="seal-button" href="https://github.com/jbentleybell/hunt/releases/latest/download/Samurai-Game-mac.zip">Download for Mac</a>
+				<ul class="plain-list">
+					<li>A Mac with an Apple chip (M1 or newer)</li>
+					<li>macOS 11 or newer</li>
+					<li>About 0.8 GB of space</li>
+					<li>Keyboard and mouse, or a controller</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Opening it the first time</h3>
+				<p>The app is not signed with a paid Apple developer account, so your Mac will ask before it runs. You only do this once.</p>
+				<ol class="steps">
+					<li>Open the downloaded zip. You get an app called Samurai Game.</li>
+					<li>Drag it to your Applications folder, then double-click it.</li>
+					<li>If your Mac says it cannot be opened, open System Settings, choose Privacy and Security, scroll down and press Open Anyway.</li>
+					<li>On older versions of macOS, right-click the app and choose Open instead.</li>
+				</ol>
+				<p class="honest">This is an early build, version two. The whole province and all ten targets are in, but a full hunt is short, the sounds are stand-ins, and some enemies and weapons are still placeholders.</p>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<p>Built with the Godot engine. Models used under the Creative Commons Attribution 4.0 licence, each changed to fit the game: "samurai woman" by darkknightz714; "Game-res Samurai Character" by brand_onart; "Armored Guard Knight Rig" by DM-913; Dragon katana "Oni koroshi" by Sky_Hunter; "Viking House" by Bucks; "Lowpoly Mideval Tower" by 3Maker; "Japanese Torii" by Tokuwa; "Grass Pack LP" by Nicothin. Ground, rock, bark, leaf and grass scans are from Poly Haven and ambientCG, and the animations from Quaternius, all public domain. The <a href="Credits.txt">full credits</a> come with the download.</p>
+	</div>
+</footer>
+
+<script>
+	// The clip plays by itself (silently) unless the visitor has asked their device for less motion.
+	var clip = document.getElementById("play");
+	if (clip && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		clip.play().catch(function () {});
+	}
+</script>
+</body>
+</html>
