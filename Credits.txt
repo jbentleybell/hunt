@@ -8,16 +8,29 @@ re-textured to fit the game. All are from sketchfab.com.
 
   "samurai woman" by darkknightz714              second playable samurai
   "Game-res Samurai Character" by brand_onart    first playable samurai
-  "Armored Guard Knight Rig" by DM-913           guards, captains, generals, the Shogun
+  "Armored Guard Knight Rig" by DM-913           earlier guard, retained in the project
   Dragon katana "Oni koroshi" by Sky_Hunter      the katana and its scabbard
-  "Viking House" by Bucks (Its_Bucks)            stand-in houses
-  "Lowpoly Mideval Tower" by 3Maker              stand-in tower
+  "Viking House" by Bucks (Its_Bucks)            earlier house, used in test scenes
+  "Lowpoly Mideval Tower" by 3Maker              earlier tower, used in test scenes
   "Japanese Torii" by Tokuwa                     gates
   "Grass Pack LP" by Nicothin                    tall grass
   "Winter Lake Landscape" by gamewarming         packed with the game, not shown
-  "Black/gold Samurai" by LukasSI               packed with the game, not shown
+  "Black/gold Samurai" by LukasSI               armour of the garrison and commanders
+    Remeshed in parts, re-rigged, weighted, recoloured and fitted with new
+    helmets, swords, cloth standards and armour details for The Hunt.
+  "Morrowind daedric dager" by deltorvik        legacy dagger in the local project
+    Resized and textures reduced. Omitted from the shared app, which has
+    an original tanto and sheath.
   "Walking Ashigaru" by hokugo_wd                packed with the game, not shown
   "Low-poly Archer" by Daniel Darko              packed with the game, not shown
+
+Model used under the Creative Commons Attribution-NonCommercial 4.0 licence
+(creativecommons.org/licenses/by-nc/4.0), resized and re-textured to fit.
+Because of this licence the game may be given away but not sold while this
+model is in it.
+
+  "Black Dragon with Idle Animation" by 3DHaupt   the dragon you ride
+    (sketchfab.com/dennish2010)
 
 Public-domain (CC0) material, with thanks:
 
@@ -58,3 +71,38 @@ The engine also contains third-party parts under their own free licences;
 the full list is inside the app at
 Contents/Resources/Godot.app (run it with --license) and at
 godotengine.org/license.
+
+The Ash Register — foley and woodland ambience
+These field recordings on Freesound are CC0 1.0. Hunt uses trimmed, layered,
+filtered and remixed excerpts alongside original synthesized sounds and music.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+OwlStorm (Ashe Kirk), Paper Sketchbook Page Flips 2 and Page Turn (1)
+https://freesound.org/people/OwlStorm/sounds/320149/
+https://freesound.org/people/OwlStorm/sounds/151220/
+Anthousai, footsteps - pasture 01
+https://freesound.org/people/Anthousai/sounds/398775/
+TILIADESIGN, Footsteps - Exterior - running and stop, dirty, stony path
+https://freesound.org/people/TILIADESIGN/sounds/591533/
+ecfike, Quiet Spring Woodland Ambience
+https://freesound.org/people/ecfike/sounds/160893/
+2create, Sword or knife draw
+https://freesound.org/people/2create/sounds/668607/
+loudernoises, Sword Clash
+https://freesound.org/people/loudernoises/sounds/334169/
+qubodup, Fast Sword Swing Sound
+https://freesound.org/people/qubodup/sounds/60004/
+Nightflame, Swinging staff whoosh (low) 09
+https://freesound.org/people/Nightflame/sounds/422503/
+newagesoup, PUNCH-BOXING-04
+https://freesound.org/people/newagesoup/sounds/348241/
+rsellick, leather couch sounds impact thud strike
+https://freesound.org/people/rsellick/sounds/545545/
+Paveroux, Bow Drawn
+https://freesound.org/people/Paveroux/sounds/490556/
+Ali_6868, Bow Release (Bow and Arrow)
+https://freesound.org/people/Ali_6868/sounds/384915/
+saturdaysoundguy, Arrow Loose
+https://freesound.org/people/saturdaysoundguy/sounds/394185/
+Lydmakeren, FX_bow&arrow
+https://freesound.org/people/Lydmakeren/sounds/511490/
