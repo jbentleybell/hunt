@@ -54,7 +54,7 @@
             <a class="ink-button" href="https://github.com/jbentleybell/hunt/releases/download/v3.0/Samurai-Game-mac.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
             <a class="watch" href="img/dragon-dive.mp4" data-watch aria-label="Watch gameplay"><span><svg aria-hidden="true"><use href="#play"/></svg></span><span class="watch-text"><span>Watch </span>gameplay</span></a>
           </div>
-          <p class="specs">Free<span>·</span>Apple silicon<span>·</span>macOS 13+<span>·</span><a href="#get">v3.0</a></p>
+          <p class="specs">Free<span>·</span>Apple silicon<span>·</span>macOS 13+<span>·</span><a href="#get">v3.0 install guide</a></p>
         </div>
       </div>
     </section>
@@ -166,14 +166,20 @@
           <h2 id="install-title">Play on Mac</h2>
           <p>Apple silicon (M1 or newer) and macOS 13 or later. The game runs offline with a keyboard and mouse or an Xbox controller.</p>
           <a class="ink-button" href="https://github.com/jbentleybell/hunt/releases/download/v3.0/Samurai-Game-mac.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
-          <p class="specs">Free<span>·</span>ZIP<span>·</span><span data-size>360 MB</span></p>
+          <p class="specs">Free<span>·</span>ZIP<span>·</span><span data-size>360 MB</span><span>·</span><a href="https://github.com/jbentleybell/hunt/releases/tag/v3.0">Release notes &amp; checksum</a></p>
         </div>
-        <div class="questions">
-          <details open><summary>How do I install it?</summary>
-            <p>Double-click the ZIP in Finder, drag <strong>The Hunt</strong> into Applications, then open it there. The game includes its own engine. The first launch can take a few minutes while your Mac prepares the graphics.</p>
+        <div class="questions" id="first-launch">
+          <details open data-setup><summary>How do I install The Hunt?</summary>
+            <p>Double-click the ZIP in Finder. Drag <strong>The Hunt</strong> into <strong>Applications</strong> and open it there. The first launch can take a few minutes.</p>
           </details>
-          <details><summary>What if macOS can’t verify the app?</summary>
-            <p>This build hasn’t been notarized by Apple. Only open it if you trust its source. See <a href="https://support.apple.com/en-us/102445">Apple’s guide to safely opening Mac apps</a> for help with the specific warning you see.</p>
+          <details open data-setup id="mac-warning"><summary>“The Hunt” Not Opened</summary>
+            <p>Apple hasn’t notarized this build. Only continue if you trust the download and macOS says it <strong>could not verify</strong> the app. For warnings about damage, stop and <a href="https://support.apple.com/en-us/102445">check Apple’s guide</a>.</p>
+            <ol>
+              <li>Click <strong>Done</strong> to keep the app.</li>
+              <li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>.</li>
+              <li>Beside <strong>The Hunt</strong>, click <strong>Open</strong> or <strong>Open Anyway</strong> and confirm on your Mac.</li>
+            </ol>
+            <p>The button is available for about an hour. If it’s missing, try opening the app again, then return to Settings.</p>
           </details>
           <details><summary>How do I keep my progress?</summary>
             <p>The game saves completed jobs and journey checkpoints separately from the app. On the same Mac account, choose <strong>Continue</strong> to return. Starting the hunt again from the Hunt Scroll resets your campaign.</p>

@@ -137,13 +137,19 @@ dd{font-weight:600;text-align:right;max-width:57%}
 .install{background:#ddc9a63f;border-top:1px solid var(--rule)}
 .install>.wrap{align-items:start}
 .install .ink-button{margin:1.65rem 0 .65rem -.3em}
-.questions{border-top:1px solid var(--rule)}
+.questions{border-top:1px solid var(--rule);scroll-margin-top:1.5rem}
+#mac-warning{scroll-margin-top:1.5rem}
 details{border-bottom:1px solid var(--rule)}
 summary{list-style:none;padding:1.25rem 0;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:clamp(1.13rem,1.38vw,1.38rem)}
 summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:0}
 summary::after{content:"+";font:400 1.7rem/1 var(--sans);color:var(--red)}
 details[open] summary::after{content:"−"}
-.questions details p:not(.specs,.eyebrow){font:400 1rem/1.65 var(--sans);max-width:58ch;margin-bottom:1.4rem}
+.questions details p:not(.specs,.eyebrow),.questions ol{font:400 1rem/1.65 var(--sans);max-width:58ch;margin:0 0 1.2rem;color:#433a2f}
+.questions ol{padding-left:1.45rem}
+.questions li{padding-left:.2rem}
+.questions li+li{margin-top:.6rem}
+.questions li::marker{font-weight:650;color:var(--red)}
 footer .wrap{gap:clamp(1.4rem,3.3vw,3.6rem);padding:1.9rem 0}
 footer a:not(.brand){font:500 .93rem/1.5 var(--sans)}
 footer a:hover,.gallery a:focus-visible{color:white;text-decoration:underline}
@@ -237,13 +243,13 @@ footer a span{margin-left:.38rem}
   footer a:not(.brand){padding:.5rem 0}
   .switch button{font-size:.9rem;padding-inline:1rem}
 }
-@media(max-width:480px){
+@media(min-width:372px) and (max-width:480px){
   .watch .watch-text span{display:none}
-  .watch-text::first-letter{text-transform:uppercase}
-  .watch .watch-text{display:block}
+  .watch .watch-text{text-transform:capitalize}
   .actions{gap:1rem}
 }
 @media(max-width:405px){
+  .specs{gap:.4em}
   .actions{gap:.7rem}
   .actions .ink-button{padding-inline:.95rem;font-size:.95rem}
   .actions .watch{font-size:.9rem}
@@ -262,8 +268,10 @@ footer a span{margin-left:.38rem}
   .actions{flex-direction:column;align-items:start;gap:.66rem}
   .actions .ink-button{width:100%;margin:0}
   .actions .watch{align-self:center}
-  .watch .watch-text span{display:inline}
-  .specs{font-size:.75rem}
+  .specs{column-gap:.64em}
+  .specs span:last-of-type{display:none}
+  .specs a{flex-basis:100%}
+  .hero .specs{justify-content:center;text-align:center}
   .mini-download svg{display:none}
   .switch button{padding-inline:.65rem}
   .section-line h2{font-size:1.5rem}

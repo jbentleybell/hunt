@@ -38,6 +38,22 @@ function markLink() {
 }
 markLink();
 
+// Keep the native download link working even without JavaScript. Show the
+// first-open instructions while the ZIP downloads, without a second click.
+const firstLaunch = document.querySelector('#first-launch');
+if (firstLaunch) {
+  for (const link of document.querySelectorAll('a[download], a[href="#get"]')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      for (const item of firstLaunch.querySelectorAll('[data-setup]')) item.open = true;
+      if (link.hasAttribute('download')) {
+        firstLaunch.querySelector('summary').focus({preventScroll: true});
+        firstLaunch.scrollIntoView();
+      }
+    });
+  }
+}
+
 const deviceButtons = document.querySelectorAll('button[data-device]');
 const bindings = document.querySelector('.bindings');
 for (const button of deviceButtons) {
